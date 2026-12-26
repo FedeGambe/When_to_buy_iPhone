@@ -11,14 +11,14 @@
    --c1 = colore freddo/secondario della cover (linee, griglia). Versione chiara = scurito per il contrasto, scura = chiaro. --c1 = data-parte="a", --c2 = data-parte="b".
    Fondi scuri (--g*, --bg, --surface) = il colore di fondo della cover, schiarito di pochissimo. Cambia solo le variabili :root. */
 :root{
-  --barra:60px;
+  --barra:60px; --ap:#b3261e; --ap-ink:#fff6e6; --ap-em:#f7c948;
   --cover:#b3261e;  /* --cover: colore di fondo della cover, usato dai riquadri scuri */
   --g1:#ffffff; --g2:#f9f3e6; --g3:#fbfaf7; --bg:#fbfaf7; --surface:#ffffff; --ink:#1c1b19; --ink-2:#44413a; --ink-3:#6b665c; --line:#e9e2d1;
   --c1:#b3261e; --c1-ink:#b3261e; --c2:#e8b923; --c2-ink:#8a6a00; --argento:#d8cdb4;
   --accent:var(--c1-ink); --accent-soft:#f3dcd8; --c2-soft:#f8ecc4;
   --grigio:#6b665c; --grigio-linea:#a39c8b;
-  --f-display:Georgia,"Times New Roman",serif;
-  --f-body:"Inter",system-ui,sans-serif;
+  --f-display:"Schibsted Grotesk","Instrument Sans",system-ui,sans-serif;
+  --f-body:"Instrument Sans",system-ui,sans-serif;
   --f-data:ui-monospace,Consolas,monospace;
 }
 :root[data-theme="dark"]{
@@ -38,11 +38,11 @@ body::before{content:""; position:fixed; inset:0; pointer-events:none; z-index:-
   display:grid; grid-template-columns:minmax(0,1fr); gap:0 48px}
 @media (min-width:1180px){ .impianto{grid-template-columns:230px minmax(0,1fr)} }
 main{min-width:0; max-width:1020px}
-h1,h2{font-family:var(--f-display); line-height:1; text-wrap:balance; margin:0; letter-spacing:-.03em}
+h1,h2{font-family:var(--f-display); line-height:1.05; text-wrap:balance; margin:0; letter-spacing:-.02em}
 h1{font-size:clamp(2.4rem,7vw,5.2rem); font-weight:800}
-h1 em{color:var(--c2); font-style:italic}
-h2{font-size:clamp(1.7rem,3.6vw,2.5rem); font-weight:800; padding-bottom:12px; border-bottom:3px solid var(--ink)}
-h2::before{content:attr(data-n); display:block; font:600 .72rem/1 var(--f-data); letter-spacing:.08em; text-transform:uppercase; color:var(--argento); margin-bottom:10px}
+h1 em{color:var(--c2); font-style:normal}
+h2{font-size:clamp(1.7rem,3.6vw,2.5rem); font-weight:700; padding-bottom:12px; border-bottom:3px solid var(--ink)}
+h2::before{content:attr(data-n); display:block; font:600 .72rem/1 var(--f-data); color:var(--ink-3); margin-bottom:10px}
 .parte-a h2::before{color:var(--c1)} .parte-b h2::before{color:var(--c2)}
 .capitolo{margin-top:56px; padding-bottom:16px}
 .capitolo:first-child{margin-top:0}
@@ -57,7 +57,7 @@ ul{padding-left:22px} li{margin:8px 0}
 
 /* Indice */
 .indice{font-size:.9rem}
-.indice .titolo{font:600 .72rem/1 var(--f-data); letter-spacing:.08em; text-transform:uppercase; color:var(--ink-3); margin-bottom:12px}
+.indice .titolo{font:600 .72rem/1 var(--f-data); color:var(--ink-3); margin-bottom:12px}
 .indice ol{list-style:none; margin:0; padding:0}
 .indice li{margin:0 0 4px}
 .indice a{color:var(--ink); text-decoration:none; display:block; padding:4px 0 4px 10px; border-left:2px solid transparent; font:600 .8rem/1.35 var(--f-data); letter-spacing:.02em}
@@ -86,13 +86,13 @@ ul{padding-left:22px} li{margin:8px 0}
 .barra.compatta{background:color-mix(in srgb, var(--bg) 60%, transparent); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); box-shadow:0 1px 0 var(--line)}
 .dove{flex:1; min-width:0; opacity:0; transform:translateY(-6px); transition:opacity .25s, transform .25s; pointer-events:none}
 .barra.compatta .dove{opacity:1; transform:none; pointer-events:auto}
-.dove .progetto{display:block; width:max-content; max-width:100%; font:600 .68rem/1.3 var(--f-data); letter-spacing:.08em; text-transform:uppercase;
+.dove .progetto{display:block; width:max-content; max-width:100%; font:600 .68rem/1.3 var(--f-data);
   color:var(--ink-3); text-decoration:none; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 .dove .progetto:hover{color:var(--ink)}
 .posizione{font:700 1rem/1.3 var(--f-display); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; position:relative; padding-left:16px}
 .posizione::before{content:""; position:absolute; left:0; top:.4em; width:.55em; height:.55em; border-radius:50%; background:var(--colore-parte)}
 .azioni{display:flex; gap:8px; flex:none; margin-left:auto}
-.bottone-barra{font:600 .8rem/1 var(--f-data); letter-spacing:.08em; text-transform:uppercase; color:var(--ink); background:none; border:1px solid var(--ink); border-radius:999px;
+.bottone-barra{font:600 .8rem/1 var(--f-data); color:var(--ink); background:none; border:1px solid var(--ink); border-radius:999px;
   padding:8px 12px; cursor:pointer; white-space:nowrap}
 .bottone-barra{text-decoration:none; display:inline-flex; align-items:center; gap:8px}
 .bottone-barra:hover{background:var(--ink); color:var(--bg)}
@@ -103,56 +103,39 @@ ul{padding-left:22px} li{margin:8px 0}
 .barra.compatta .avanzamento{opacity:1}
 @media (prefers-reduced-motion: reduce){ .barra,.dove,.avanzamento{transition:none} }
 
-/* INTRO: niente immagine, niente ombre. Occhiello mono con trattino colorato, titolo su una riga da bordo a bordo
-   (il JS in fondo scala il font sulla larghezza; sotto i 44px torna a capo), sottotitolo, tag, riga da 3px. */
-.intro{max-width:1320px; margin:0 auto; padding:calc(var(--barra) + clamp(32px,6vw,88px)) 20px 0}
-.intro-testo{padding-bottom:48px; border-bottom:3px solid var(--ink)}
-.occhiello{display:flex; gap:12px; align-items:center; margin:0 0 24px; font:600 .72rem/1 var(--f-data); letter-spacing:.1em; text-transform:uppercase; color:var(--ink-3)}
-.occhiello::before{content:""; flex:none; width:32px; height:3px; background:var(--c2)}
-.intro h1{font-size:clamp(2.4rem,7vw,6rem); line-height:.95; letter-spacing:-.04em; text-wrap:pretty}
-.intro h1.adatta{white-space:nowrap; text-wrap:nowrap}
-.intro .sottotitolo{font-size:clamp(1.05rem,1.6vw,1.25rem); line-height:1.5; color:var(--ink-2); margin:24px 0 0}
-.intro .sottotitolo p{margin:0} .intro .sottotitolo strong{color:var(--ink)}
-.tags{display:flex; flex-wrap:wrap; gap:6px; margin-top:24px}
-.tags span{font:600 .7rem/1 var(--f-data); border:1px solid var(--line); padding:5px 8px; border-radius:999px; color:var(--ink-2)}
-
 /* Tabelle e grafici */
-.tabella{overflow-x:auto; margin:16px 0; border:1px solid var(--line); border-radius:6px; background:var(--surface)}
+.tabella{overflow-x:auto; margin:16px 0; border:1px solid var(--line); border-radius:14px; background:var(--surface)}
 table{border-collapse:collapse; width:100%; font-size:.86rem; line-height:1.4}
 th,td{padding:8px 12px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top}
 tr:last-child td{border-bottom:0}
-th{font:600 .72rem/1.4 var(--f-data); color:var(--ink-3); background:var(--bg); letter-spacing:.06em; text-transform:uppercase; white-space:nowrap}
+th{font:600 .72rem/1.4 var(--f-data); color:var(--ink-3); background:var(--bg); white-space:nowrap}
 tbody tr:hover td{background:color-mix(in srgb, var(--accent-soft) 55%, transparent)}
 .parte-b tbody tr:hover td{background:color-mix(in srgb, var(--c2-soft) 55%, transparent)}
 figure{margin:20px 0 8px; background:var(--surface); border:1px solid var(--line); border-radius:6px; padding:8px; min-width:0; overflow:hidden}  /* chiaro col tema chiaro, vetro scuro col tema scuro */
-.conclusione{border-left:4px solid var(--c2); background:var(--surface); padding:6px 18px; border-radius:0 6px 6px 0; margin:20px 0}
-footer{margin-top:80px; padding-top:18px; border-top:3px solid var(--ink); font:600 .78rem/1.6 var(--f-data); text-transform:uppercase; letter-spacing:.06em; color:var(--ink-3)}
+.conclusione{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:4px 22px; margin:24px 0}
+footer:not(.piede){margin-top:80px; padding-top:18px; border-top:3px solid var(--ink); font:600 .78rem/1.6 var(--f-data); color:var(--ink-3)}
 footer a{color:inherit} footer a:hover{color:var(--c2)}
 .firma{display:flex; align-items:center; gap:12px; color:var(--ink); text-decoration:none; font:600 .9rem/1 var(--f-data); letter-spacing:.06em}
 .firma:hover{color:var(--c2)}
 
 /* Filtri globali, grafici Plotly, KPI, tabella ordinabile (dall'esempio docs/index.html di bond-etf-target-maturity-analysis) */
 
-.barra-filtri{display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; padding:12px 16px; margin-top:32px; border:1px solid var(--line); border-radius:10px; background:color-mix(in srgb,var(--bg) 88%,transparent); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); z-index:15}
+.barra-filtri{display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; padding:12px 16px; margin-top:32px; border:1px solid var(--line); border-radius:14px; background:color-mix(in srgb,var(--bg) 88%,transparent); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); z-index:15}
 @media (min-width:900px){ .barra-filtri{position:sticky; top:calc(var(--barra) + 10px) } }  /* 10px di respiro trasparente sotto la barra */
-.barra-filtri .titolo-filtri{flex:1 0 100%; margin:0; font:600 .72rem/1.3 var(--f-data); letter-spacing:.08em; text-transform:uppercase; color:var(--ink-2)}
+.barra-filtri .titolo-filtri{flex:1 0 100%; margin:0; font:600 .72rem/1.3 var(--f-data); color:var(--ink-2)}
 .barra-filtri .titolo-filtri b{color:var(--c2-ink)}
 .plot{width:100%; height:430px} #g-avg{height:340px}
 @media (max-width:560px){ .plot{height:360px} }
-figure{border-radius:10px; padding:10px 12px 6px}
+figure{border-radius:14px; padding:10px 12px 6px}
 :root[data-theme="dark"] figure{background:#ffffff03; backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px); border-color:#ffffff1f}
 .modebar-container{top:6px!important; right:8px!important}
 .modebar{display:flex!important; flex-wrap:nowrap!important; width:auto!important; white-space:nowrap} .modebar-group{display:flex!important; float:none!important; padding-left:4px!important}
-.kpi{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin:24px 0}
-.kpi div{background:var(--surface); border:1px solid var(--line); border-top:3px solid var(--c2); border-radius:6px; padding:14px}
-.kpi b{display:block; font:800 1.8rem/1 var(--f-display); letter-spacing:-.03em; margin-bottom:6px}
-.kpi span{font:600 .7rem/1.3 var(--f-data); letter-spacing:.06em; text-transform:uppercase; color:var(--ink-3)}
 .filtri{display:flex; flex-wrap:wrap; gap:12px 18px; align-items:center; margin:20px 0}
 .gruppo{display:flex; align-items:center; gap:6px; flex-wrap:wrap}
-.gruppo .et{font:600 .68rem/1 var(--f-data); letter-spacing:.08em; text-transform:uppercase; color:var(--ink-3); margin-right:4px}
+.gruppo .et{font:600 .68rem/1 var(--f-data); color:var(--ink-3); margin-right:4px}
 .gruppo button{font:600 .78rem/1 var(--f-data); color:var(--ink); background:none; border:1px solid var(--line); border-radius:999px; padding:7px 12px; cursor:pointer}
-.gruppo button:hover{border-color:var(--c1); color:var(--c1-ink)}
-.gruppo button.on{background:var(--c1); border-color:var(--c1); color:#fff}
+.gruppo button:not(.on):hover{border-color:var(--ink-3)}
+.gruppo button.on{background:var(--ink); border-color:var(--ink); color:var(--bg)}
 select,input[type=search]{font:600 .8rem/1 var(--f-data); color:var(--ink); background:var(--surface); border:1px solid var(--line); border-radius:6px; padding:8px 10px}
 input[type=search]{min-width:220px; flex:1}
 th[data-k]{cursor:pointer; user-select:none} th[data-k]:hover{color:var(--ink)} th.on::after{content:" ▼"; font-size:.7em} th.on.asc::after{content:" ▲"}
@@ -164,7 +147,7 @@ td.netto{font-weight:700; color:var(--c1-ink)}
 .pager label{margin-left:auto}
 .pager button:disabled{opacity:.35; cursor:default}
 figure svg{display:block; width:100%; height:auto}
-figure text{fill:var(--ink-3); font:11px ui-monospace,Consolas,monospace}
+figure text{fill:var(--ink-3); font:11px var(--f-body)}
 .leg{display:flex; flex-wrap:wrap; gap:6px 16px; padding:8px 12px 10px; font:600 .72rem/1.3 var(--f-data); color:var(--ink-2)}
 .leg i{display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:6px; vertical-align:-1px}
 @media (max-width:700px){
@@ -172,6 +155,39 @@ figure text{fill:var(--ink-3); font:11px ui-monospace,Consolas,monospace}
   .bottone-barra{padding:7px 10px; letter-spacing:.05em}
   footer{overflow-wrap:anywhere}
 }
+
+/* Apertura: il fondo della cover, titolo a sinistra e soggetto a destra */
+.pagina-larga{position:relative; max-width:1440px; margin:0 auto; padding-inline:var(--margine,20px)}
+.apertura{background:var(--ap) var(--ap-img,none) 50% 50%/cover no-repeat; color:var(--ap-ink); margin-top:var(--barra); overflow:clip}
+.apertura-testo{display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:32px clamp(32px,5vw,80px); align-items:center; padding-block:clamp(44px,5.5vw,84px)}
+.apertura h1{font-size:clamp(2.5rem,5.6vw,4.9rem); line-height:1.02; font-weight:700; letter-spacing:-.02em; margin:0}
+.apertura h1 em{color:var(--ap-em)}
+.apertura .sottotitolo{color:inherit; font-size:clamp(1.05rem,1.5vw,1.25rem); line-height:1.5; margin:22px 0 0; max-width:34em}
+.apertura .soggetto{display:block; width:100%; height:auto; max-height:min(52vh,460px); object-fit:contain}
+.bottoni{display:flex; flex-wrap:wrap; gap:12px; margin-top:28px}
+.bottone{display:inline-flex; align-items:center; min-height:44px; padding:0 20px; border-radius:10px; background:var(--ap-ink); color:var(--ap); font-weight:600; text-decoration:none}
+.bottone.altro{background:none; color:var(--ap-ink); box-shadow:inset 0 0 0 1px currentColor}
+.bottone:hover{text-decoration:underline; text-underline-offset:4px} .apertura a:focus-visible{outline-color:var(--ap-ink)}
+.apertura + .impianto{padding-top:56px}
+.onde{display:block; width:100%; height:clamp(120px,22vw,340px); object-fit:cover}
+.apertura .apertura-testo{grid-template-columns:minmax(0,1fr); padding-bottom:clamp(24px,3vw,40px)} .apertura h1{max-width:11em}
+@media (max-width:860px){ .apertura-testo{grid-template-columns:minmax(0,1fr)} .apertura .soggetto{max-height:260px} }
+
+h3{font:700 1.35rem/1.2 var(--f-display); letter-spacing:-.015em; margin:40px 0 0; text-wrap:balance}
+.numeri{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); margin:28px 0; border-block:1px solid var(--line)}
+.numeri div{padding:18px 20px 18px 0} .numeri div + div{padding-left:20px; border-left:1px solid var(--line)}
+.numeri b{display:block; font:700 1.9rem/1.05 var(--f-display); letter-spacing:-.02em; margin-bottom:8px} .numeri span{display:block; font-size:.92rem; line-height:1.4; color:var(--ink-3)}
+@media (max-width:900px){ .numeri{grid-template-columns:repeat(2,minmax(0,1fr))} .numeri div:nth-child(odd){padding-left:0; border-left:0} .numeri div:nth-child(n+3){border-top:1px solid var(--line)} .numeri b{font-size:1.6rem} }
+.numeri.tre{grid-template-columns:repeat(3,minmax(0,1fr))}
+
+/* Approfondimenti: il dettaglio, chiuso sotto ogni capitolo */
+.appr{margin-top:28px; border:1px solid var(--line); border-radius:14px; background:var(--surface)} .appr + .appr{margin-top:14px}
+.appr > summary{display:flex; align-items:center; justify-content:space-between; gap:20px; min-height:64px; padding:14px 22px; cursor:pointer; list-style:none; border-radius:14px} .appr > summary::-webkit-details-marker{display:none}
+.appr > summary b{display:block; font-weight:600} .appr > summary small{display:block; font-size:.92rem; line-height:1.45; color:var(--ink-3)}
+.appr > summary:hover b{text-decoration:underline; text-underline-offset:4px} .appr > summary:focus-visible{outline:2px solid var(--c1); outline-offset:2px}
+.appr > summary::after{content:""; flex:none; width:9px; height:9px; margin:-5px 5px 0 0; border:solid var(--ink); border-width:0 2px 2px 0; transform:rotate(45deg)} .appr[open] > summary::after{transform:rotate(225deg); margin-top:5px}
+.appr-corpo{padding:4px 22px 22px; border-top:1px solid var(--line)} .appr-corpo > h3:first-child{margin-top:20px}
+@media (max-width:560px){ .appr > summary{padding:14px 16px} .appr-corpo{padding-inline:16px} }
 </style>
 <script>try{document.documentElement.dataset.theme=localStorage.theme||"light"}catch{document.documentElement.dataset.theme="light"}</script>
 
@@ -188,32 +204,43 @@ figure text{fill:var(--ink-3); font:11px ui-monospace,Consolas,monospace}
   <div class="avanzamento" aria-hidden="true"></div>
 </header>
 
-<section class="intro" id="copertina"><div class="intro-testo">
-  <p class="occhiello">Previsioni prezzi · Python · 2026</p>
-  <h1>Quando comprare un <em>iPhone</em>: analisi dei prezzi</h1>
-  <div class="sottotitolo"><p>Analisi dei prezzi Amazon di iPhone 14, 15, 16 e 17, allineati ai <strong>giorni dal lancio</strong> e misurati come <strong>sconto rispetto al prezzo di lancio</strong> (così 979 € e 1029 € si confrontano sulla stessa scala).</p></div>
-  <div class="tags"><span>Scraping</span><span>Previsioni</span><span>Serie storiche</span></div>
-</div></section>
+<section class="apertura" id="copertina"><div class="pagina-larga apertura-testo">
+  <div>
+    <h1>Quando comprare un <em>iPhone</em></h1>
+    <p class="sottotitolo">I prezzi Amazon di iPhone 14, 15, 16 e 17 dal giorno del lancio in poi, per capire quanto conviene aspettare e quando smettere di farlo.</p>
+    <div class="bottoni"><a class="bottone" href="#c0">La risposta breve</a><a class="bottone altro" href="https://github.com/FedeGambe/When_to_buy_iPhone">Codice su GitHub</a></div>
+  </div>
+</div><img class="onde" src="img/cover_soggetto.svg" alt=""></section>
 
 <div class="impianto">
 <nav class="indice" id="indice" aria-label="Indice">
   <div class="titolo">Indice</div>
   
-  <ol><li class="gruppo-grigio"><a href="#c0">Conclusione</a></li><li><a href="#c1">1. Sconto nel tempo</a></li><li><a href="#c2">2. Il giorno migliore del primo anno</a></li><li><a href="#c3">3. Costo dell'attesa</a></li><li><a href="#c4">4. Stagionalità</a></li><li><a href="#c5">5. Offerte e volatilità</a></li><li><a href="#c6">6. Effetto del lancio del nuovo modello</a></li><li><a class="link-b" href="#c7">7. Situazione attuale (5 ottobre 2026)</a></li></ol>
+  <ol><li class="gruppo-grigio"><a href="#c0">La risposta breve</a></li><li><a href="#c1">1. Sconto nel tempo</a></li><li><a href="#c2">2. Il giorno migliore del primo anno</a></li><li><a href="#c3">3. Costo dell'attesa</a></li><li><a href="#c4">4. Stagionalità</a></li><li><a href="#c5">5. Offerte e volatilità</a></li><li><a href="#c6">6. Effetto del lancio del nuovo modello</a></li><li><a class="link-b" href="#c7">7. Un esempio: ottobre 2026</a></li></ol>
 </nav>
 <main>
 
-<section class="capitolo " id="c0" data-titolo="Conclusione" data-parte=""><h2 data-n="Sintesi">Conclusione</h2><div class="conclusione"><p>Il quadro che esce dai dati è abbastanza netto: <strong>l'iPhone si compra tardi, non presto</strong>. Il prezzo di lancio su Amazon è quasi sempre il punto più alto della vita del modello, e la discesa è graduale, non a scatti. Il fondo cade in media intorno a <strong>8 mesi dal lancio</strong> (giorno mediano del minimo: 275; per 14, 15 e 17 tra il giorno 239 e il 308). Chi compra lì risparmia in media il <strong>22,7%</strong> sul prezzo di lancio, circa 230 € su iPhone 14 e 15.</p>
-<p>Il caso opposto è altrettanto chiaro: <strong>i primi 30 giorni vanno evitati</strong>. Per 15, 16 e 17 il prezzo non è mai sceso sotto quello di lancio in quel periodo; il 14 l'ha fatto solo nel 22% dei giorni, con uno sconto medio inferiore all'1%. Non c'è niente da guadagnare comprando subito, e c'è molto da perdere (da 140 a 300 €, vedi sezione 3).</p>
-<p>Se non si può attendere otto mesi, due cose aiutano. La prima: il quarto trimestre di vita (giorni 271-365) è quello con lo sconto medio più alto per tutti e quattro i modelli, quindi è la zona in cui il rischio di "comprare troppo presto" è minimo. La seconda: la finestra del nuovo lancio a settembre <strong>non è un affare garantito</strong>. Il vecchio modello scende davvero solo circa quattro settimane dopo (-6,5% per iPhone 15, -6,7% per iPhone 16), quindi ottobre batte settembre.</p>
-<p>Infine, dopo il minimo non conviene continuare ad aspettare: dal giorno 270 in poi il guadagno residuo dell'attesa scende sotto i 100 €, e il rischio di un rimbalzo (fine offerta, fine stock) pesa più del possibile risparmio.</p></div></section>
+<section class="capitolo " id="c0" data-titolo="La risposta breve" data-parte=""><h2 data-n="Sintesi">La risposta breve</h2>
+<p><strong>Conviene comprarlo tra 8 e 10 mesi dal lancio.</strong> Il prezzo di uscita su Amazon è quasi sempre il più alto della vita del modello, poi scende piano. Dopo il minimo, aspettare ancora non fa più risparmiare molto.</p>
+<div class="numeri"><div><b>8–10 mesi</b><span>dal lancio al prezzo minimo, per tre modelli su quattro</span></div><div><b>22,7%</b><span>sconto medio nel giorno migliore del primo anno</span></div><div><b>140–300 €</b><span>quanto si spende in più comprando nei primi 30 giorni</span></div><div><b>Novembre</b><span>il mese in cui il prezzo cala di più</span></div></div>
+<ul><li><strong>I primi 30 giorni sono da evitare</strong>: gli sconti sono quasi inesistenti.</li><li><strong>Se vuoi il modello dell'anno prima, meglio ottobre che settembre</strong>: il calo arriva circa quattro settimane dopo il lancio del nuovo.</li><li><strong>Le offerte durano poco</strong>, tra 8 e 22 giorni: conviene seguire il prezzo e decidere subito.</li></ul>
+<details class="appr"><summary><span><b>Il ragionamento completo</b><small>Da dove vengono questi numeri e che cosa fare se non si può aspettare</small></span></summary><div class="appr-corpo">
+<p>Il quadro che esce dai dati è abbastanza netto: <strong>l'iPhone si compra tardi, non presto</strong>. Il prezzo di lancio su Amazon è quasi sempre il punto più alto della vita del modello, e la discesa è graduale, non a scatti. Per 14, 15 e 17 il fondo cade <strong>tra 8 e 10 mesi dal lancio</strong> (tra il giorno 239 e il 308), per il 16 a un anno esatto; il giorno mediano è il 275, cioè 9 mesi. Chi compra lì risparmia in media il <strong>22,7%</strong> sul prezzo di lancio, circa 230 € su iPhone 14 e 15.</p>
+<p>Il caso opposto è altrettanto chiaro: <strong>i primi 30 giorni vanno evitati</strong>. Per 15, 16 e 17 il prezzo non è mai sceso sotto quello di lancio in quel periodo; il 14 l'ha fatto solo nel 22% dei giorni, con uno sconto medio inferiore all'1%. Non c'è niente da guadagnare comprando subito, e c'è molto da perdere (da 140 a 300 €, vedi capitolo 3).</p>
+<p>Se non si può attendere tanto, due cose aiutano. La prima: il quarto trimestre di vita (giorni 271-365) è quello con lo sconto medio più alto per tutti e quattro i modelli, quindi è la zona in cui il rischio di "comprare troppo presto" è minimo. La seconda: la finestra del nuovo lancio a settembre <strong>non è un affare garantito</strong>. Il vecchio modello scende davvero solo circa quattro settimane dopo (-6,5% per iPhone 15, -6,7% per iPhone 16), quindi ottobre batte settembre.</p>
+<p>Infine, dopo il minimo non conviene continuare ad aspettare: dal giorno 270 in poi il guadagno residuo dell'attesa scende sotto i 100 €, e il rischio di un rimbalzo (fine offerta, fine stock) pesa più del possibile risparmio.</p>
+</div></details></section>
 <section class="capitolo parte-a" id="c1" data-titolo="1. Sconto nel tempo" data-parte="a"><h2 data-n="Capitolo 01">Sconto nel tempo</h2><p>La domanda di partenza è semplice: quanto costa un iPhone <em>rispetto a quando è uscito</em>, man mano che passa il tempo? Per rendere confrontabili modelli con prezzi di lancio diversi (979 € contro 1029 €) tutto è espresso come <strong>sconto percentuale sul prezzo di lancio</strong>, e le date sono sostituite dai <strong>giorni dal lancio</strong>: il giorno 100 dell'iPhone 14 si legge così accanto al giorno 100 del 16.</p>
+<figure><div class="grafico" data-grafico="sconto_per_giorno"></div></figure>
+<p>Il 14, il 15 e il 16 scendono in modo quasi identico. <strong>Il 17 fa eccezione</strong>: a un anno dal lancio lo sconto medio è del 6,4%, meno della metà degli altri.</p>
+<figure><div class="grafico" data-grafico="heatmap_trimestri"></div></figure>
+<details class="appr"><summary><span><b>Sconto medio e giorno migliore, modello per modello</b><small>A 90, 180 e 365 giorni dal lancio, con la tabella</small></span></summary><div class="appr-corpo">
 <p>Ogni cella della tabella riporta <strong>percentuale media del periodo / giorno migliore</strong>, entrambe come sconto % rispetto al prezzo di lancio, calcolate sui primi 90, 180 e 365 giorni dal lancio:</p>
 <ul>
 <li><strong>Media del periodo</strong>: sconto medio su tutti i giorni della finestra, cioè quanto risparmi in media comprando in un giorno qualsiasi.</li>
 <li><strong>Giorno migliore</strong>: sconto del giorno con il prezzo più basso della finestra, cioè quanto risparmi azzeccando il momento giusto.</li>
 </ul>
-<p>Le finestre sono cumulative (180 gg include i primi 90), perciò la media sale lentamente: i primi mesi, con sconto quasi nullo, la abbassano. Esempio: iPhone 15 a 365 gg, <code>14,8 / 23,5</code> = in media 14,8% sotto il lancio (circa 145 € su 979 €), 23,5% nel giorno migliore (749 €, -230 €).</p><figure><div class="grafico" data-grafico="sconto_per_giorno"></div></figure><figure><div class="grafico" data-grafico="heatmap_trimestri"></div></figure><figure><div class="grafico" data-grafico="box_trimestri"></div></figure><div class="tabella"><table>
+<p>Le finestre sono cumulative (180 gg include i primi 90), perciò la media sale lentamente: i primi mesi, con sconto quasi nullo, la abbassano. Esempio: iPhone 15 a 365 gg, <code>14,8 / 23,5</code> = in media 14,8% sotto il lancio (circa 145 € su 979 €), 23,5% nel giorno migliore (749 €, -230 €).</p><div class="tabella"><table>
 <thead>
 <tr>
 <th>Modello</th>
@@ -249,9 +276,12 @@ figure text{fill:var(--ink-3); font:11px ui-monospace,Consolas,monospace}
 </tr>
 </tbody>
 </table></div>
+<figure><div class="grafico" data-grafico="box_trimestri"></div></figure>
 <p>% di giorni sotto il prezzo di lancio, entro 365 giorni: 14 → 84%, 15 → 86%, 16 → 85%, 17 → 75%.</p>
 <p>Il 14, il 15 e il 16 si comportano in modo quasi sovrapponibile: sconto medio a un anno tra il 12,8% e il 14,8%, giorno migliore tra il 22% e il 31%. Il dato interessante è la distanza tra le due cifre di ogni cella: la media è bassa perché i primi mesi pesano a prezzo pieno, mentre il giorno migliore è molto più alto. <strong>Il risparmio è concentrato in pochi momenti</strong>, non distribuito in modo uniforme, e per prenderlo bisogna essere pronti quando capita.</p>
-<p><strong>L'iPhone 17 è l'eccezione</strong>: a 365 giorni lo sconto medio è del 6,4%, meno della metà degli altri, e il giorno migliore si ferma al 14,3%. Anche i giorni sotto il prezzo di lancio sono meno (75% contro 84-86%). Amazon ha scontato più timidamente questo modello, e a 90 giorni la media è praticamente zero (0,2%): per il 17 i primi tre mesi sono stati essenzialmente a prezzo pieno.</p></section>
+<p><strong>L'iPhone 17 è l'eccezione</strong>: a 365 giorni lo sconto medio è del 6,4%, meno della metà degli altri, e il giorno migliore si ferma al 14,3%. Anche i giorni sotto il prezzo di lancio sono meno (75% contro 84-86%). Amazon ha scontato più timidamente questo modello, e a 90 giorni la media è praticamente zero (0,2%): per il 17 i primi tre mesi sono stati essenzialmente a prezzo pieno.</p>
+</div></details>
+</section>
 <section class="capitolo parte-a" id="c2" data-titolo="2. Il giorno migliore del primo anno" data-parte="a"><h2 data-n="Capitolo 02">Il giorno migliore del primo anno</h2><p>Qual è stato il prezzo più basso toccato nei primi 365 giorni, e quando? Il grafico riporta il minimo di ciascun modello, la tabella i dettagli.</p><figure><div class="grafico" data-grafico="minimi"></div></figure><div class="tabella"><table>
 <thead>
 <tr>
@@ -298,9 +328,12 @@ figure text{fill:var(--ink-3); font:11px ui-monospace,Consolas,monospace}
 </tr>
 </tbody>
 </table></div>
+<details class="appr"><summary><span><b>Che cosa dicono queste date</b><small>Perché due modelli hanno toccato il fondo a metà maggio e il 16 no</small></span></summary><div class="appr-corpo">
 <p>Tre cose si leggono nella tabella. <strong>Primo</strong>: il 14 e il 15 hanno toccato il fondo quasi alla stessa data dell'anno, a <strong>metà maggio</strong>, a circa 8 mesi dal lancio e con lo stesso risparmio (230 €). Due modelli diversi, a un anno di distanza, che fanno la stessa cosa non sembra un caso: è plausibile un effetto combinato di stock in esaurimento e promozioni di primavera.</p>
-<p><strong>Secondo</strong>: il minimo dell'iPhone 16 è un caso a parte. Cade al giorno 365, il 13 settembre 2025, cioè il giorno dopo il lancio dell'iPhone 17 (12/09/2025), e vale 300 € di sconto (30,6%). È l'unico dei quattro in cui l'arrivo del successore coincide con il fondo; ma resta <em>un solo caso</em>, e per 14 e 15 non è andata così (vedi sezione 6). Va letto come possibilità, non come regola.</p>
-<p><strong>Terzo</strong>: l'iPhone 17 ha toccato il minimo il 17 luglio 2026, a ridosso del Prime Day, ma con un risparmio di soli 140 € (14,3%), il più basso dei quattro. Per questo modello il fondo è arrivato presto e in modo moderato: non c'è stato un vero "crollo" da aspettare.</p></section>
+<p><strong>Secondo</strong>: il minimo dell'iPhone 16 è un caso a parte. Cade al giorno 365, il 13 settembre 2025, cioè il giorno dopo il lancio dell'iPhone 17 (12/09/2025), e vale 300 € di sconto (30,6%). È l'unico dei quattro in cui l'arrivo del successore coincide con il fondo; ma resta <em>un solo caso</em>, e per 14 e 15 non è andata così (vedi capitolo 6). Va letto come possibilità, non come regola.</p>
+<p><strong>Terzo</strong>: l'iPhone 17 ha toccato il minimo il 17 luglio 2026, a ridosso del Prime Day, ma con un risparmio di soli 140 € (14,3%), il più basso dei quattro. Per questo modello il fondo è arrivato presto e in modo moderato: non c'è stato un vero "crollo" da aspettare.</p>
+</div></details>
+</section>
 <section class="capitolo parte-a" id="c3" data-titolo="3. Costo dell'attesa" data-parte="a"><h2 data-n="Capitolo 03">Costo dell'attesa</h2><p>Sapere che il minimo esiste è utile, ma la domanda pratica è: <em>se non azzecco il giorno perfetto, quanto perdo?</em> Il grafico e la tabella misurano quanti euro si pagano <strong>in più rispetto al minimo del primo anno</strong> comprando al giorno N dal lancio.</p><figure><div class="grafico" data-grafico="costo_attesa"></div></figure><div class="tabella"><table>
 <thead>
 <tr>
@@ -348,10 +381,16 @@ figure text{fill:var(--ink-3); font:11px ui-monospace,Consolas,monospace}
 </tbody>
 </table></div>
 <p>Comprare nei primi 30 giorni costa <strong>da 140 € (iPhone 17) a 300 € (iPhone 16) in più</strong> del momento migliore, cioè il 14-31% del prezzo di lancio. Il costo scende con regolarità: a 180 giorni lo spreco è di 50-170 €, a 270 giorni di 30-90 €. La curva ha due velocità: il grosso del risparmio si recupera nei primi sei mesi, poi il miglioramento rallenta. L'iPhone 16 scende più lentamente (ancora 170 € a metà anno) perché il suo vero minimo è arrivato solo con il lancio del successore.</p>
-<p>Nota sull'iPhone 17: a 365 giorni costa di nuovo 60 € sopra il minimo (erano 40 € a 270 giorni), perché dopo il minimo di luglio il prezzo è risalito. Dopo il fondo, il tempo non lavora più a favore di chi compra.</p></section>
+<details class="appr"><summary><span><b>Il caso dell'iPhone 17</b><small>Perché dopo il minimo il prezzo è risalito</small></span></summary><div class="appr-corpo">
+<p>Nota sull'iPhone 17: a 365 giorni costa di nuovo 60 € sopra il minimo (erano 40 € a 270 giorni), perché dopo il minimo di luglio il prezzo è risalito. Dopo il fondo, il tempo non lavora più a favore di chi compra.</p>
+</div></details>
+</section>
 <section class="capitolo parte-a" id="c4" data-titolo="4. Stagionalità" data-parte="a"><h2 data-n="Capitolo 04">Stagionalità</h2><p>Esiste un mese migliore per comprare, indipendentemente dall'età del modello? Qui si guarda la <strong>variazione percentuale media del prezzo per mese e per settimana</strong>, a partire da settembre, il mese di lancio dell'iPhone. I bottoni scelgono l'anno di vita del modello (Anno 1 = i primi 12 mesi, e così via); le celle vuote indicano un modello che non ha ancora raggiunto quell'anno. Nel grafico settimanale si può isolare un singolo modello. Con soli quattro modelli e pochi anni di storia è un'indicazione, non una legge.</p><figure><div class="grafico" data-grafico="stagionalita"></div></figure><p><strong>Novembre</strong> è il mese più favorevole: per 15 e 16 il prezzo cala in media del 7,2% e del 7,7%, coerente con il Black Friday. Il calo si ripete in ogni anno di vita (-5,5% di media nell'Anno 1, -5,9% nell'Anno 2, -3,3% nell'Anno 3). Non dura: a <strong>dicembre</strong> il prezzo tende a risalire (+3,1% per il 15, +8,0% per il 16), segno che le offerte natalizie finiscono presto. Il rialzo si vede dal secondo anno (+3,9% e +3,5%), mentre nell'Anno 1 dicembre è quasi piatto (-0,7%).</p>
+<details class="appr"><summary><span><b>Le settimane migliori e un dato anomalo</b><small>Settimane 27, 48 e 49, e il +16,7% di settembre 2026</small></span></summary><div class="appr-corpo">
 <p>A livello di settimane, sull'intera storia i cali più marcati sono la <strong>49</strong> (inizio dicembre, -2,2%), la <strong>27</strong> (luglio, Prime Day, -2,0%) e la <strong>48</strong> (Black Friday, -1,6%): sono le tre finestre in cui è statisticamente più probabile trovare un'offerta. Nell'Anno 1 la 49 e la 27 sono ancora più nette (-4,1% entrambe). La settimana di rialzo più costante è la <strong>51</strong> (Natale, +2,2%; +2,6% nell'Anno 1). La <strong>39</strong> (fine settembre) risulta a +1,9%, ma non è un effetto del lancio: dipende quasi solo dal +16,7% dell'iPhone 17 nel 2026, e senza quel dato la settimana è piatta (-0,3%).</p>
-<p>Un avvertimento: <strong>settembre 2026 per l'iPhone 17 segna +16,7%</strong> (da 899 € a 1.049 €), un valore anomalo che può dipendere da scorte limitate o da venditori terzi più che da una dinamica di mercato. Si vede nella cella di settembre dell'Anno 2 e pesa sulla media della settimana 39.</p></section>
+<p>Un avvertimento: <strong>settembre 2026 per l'iPhone 17 segna +16,7%</strong> (da 899 € a 1.049 €), un valore anomalo che può dipendere da scorte limitate o da venditori terzi più che da una dinamica di mercato. Si vede nella cella di settembre dell'Anno 2 e pesa sulla media della settimana 39.</p>
+</div></details>
+</section>
 <section class="capitolo parte-a" id="c5" data-titolo="5. Offerte e volatilità" data-parte="a"><h2 data-n="Capitolo 05">Offerte e volatilità</h2><p>Oltre al trend lento, i prezzi hanno scatti brevi. Per misurarli si definisce <strong>offerta</strong> un periodo continuo in cui il prezzo è almeno il 3% sotto la mediana degli ultimi 60 giorni. Si contano quante ce ne sono ogni anno, quanto durano e quanto valgono, oltre a quante volte al mese il prezzo cambia (volatilità).</p><figure><div class="grafico" data-grafico="offerte"></div></figure><div class="tabella"><table>
 <thead>
 <tr>
@@ -393,8 +432,11 @@ figure text{fill:var(--ink-3); font:11px ui-monospace,Consolas,monospace}
 </tr>
 </tbody>
 </table></div>
+<details class="appr"><summary><span><b>Come si comporta ogni modello</b><small>Chi cambia prezzo spesso e chi quasi mai</small></span></summary><div class="appr-corpo">
 <p>I quattro modelli hanno profili diversi. Il <strong>15</strong> è il più "nervoso" in termini di offerte: quasi 13 all'anno, ma di soli 8 giorni ciascuna. Il <strong>16</strong> cambia prezzo ancora più spesso (4,7 volte al mese) con meno offerte (7,9) e un po' più profonde (6,1%, la più alta). Per questi due modelli la lezione è pratica: le occasioni ci sono e sono frequenti, ma durano poco, quindi <strong>conviene monitorare il prezzo e agire appena scende</strong>, senza rimandare di qualche giorno.</p>
-<p>Il <strong>14</strong> e il <strong>17</strong> funzionano all'opposto: pochi movimenti (1,3 e 1,9 variazioni al mese), offerte rare (circa 5-6 all'anno) ma più lunghe, 22 giorni per il 14 e 11 per il 17. C'è più tempo per decidere, ma meno occasioni tra cui scegliere. In tutti i casi lo sconto medio di una singola offerta è modesto (4,8-6,1%): le offerte non sostituiscono l'attesa del minimo, che vale dal 14 al 31%.</p></section>
+<p>Il <strong>14</strong> e il <strong>17</strong> funzionano all'opposto: pochi movimenti (1,3 e 1,9 variazioni al mese), offerte rare (circa 5-6 all'anno) ma più lunghe, 22 giorni per il 14 e 11 per il 17. C'è più tempo per decidere, ma meno occasioni tra cui scegliere. In tutti i casi lo sconto medio di una singola offerta è modesto (4,8-6,1%): le offerte non sostituiscono l'attesa del minimo, che vale dal 14 al 31%.</p>
+</div></details>
+</section>
 <section class="capitolo parte-a" id="c6" data-titolo="6. Effetto del lancio del nuovo modello" data-parte="a"><h2 data-n="Capitolo 06">Effetto del lancio del nuovo modello</h2><p>Dicono tutti "aspetta che esca il nuovo, il vecchio scende". È vero? Qui si guarda il prezzo del <strong>modello precedente</strong> nei giorni attorno al lancio del successivo (14 attorno al lancio del 15, 15 attorno al 16, 16 attorno al 17), come variazione rispetto a 28 giorni prima.</p><figure><div class="grafico" data-grafico="effetto_lancio"></div></figure><div class="tabella"><table>
 <thead>
 <tr>
@@ -432,14 +474,17 @@ figure text{fill:var(--ink-3); font:11px ui-monospace,Consolas,monospace}
 </tbody>
 </table></div>
 <p>La risposta è: sì, ma con ritardo. <strong>Il giorno del lancio il prezzo non crolla</strong>: per 15 e 16 è addirittura più alto di quello di quattro settimane prima (+2,6% e +2,7%), e a una settimana il 16 sale ancora (+4,0%). Una spiegazione plausibile è che chi trova il nuovo modello troppo caro o non disponibile si rivolga al precedente, sostenendone il prezzo. Solo a <strong>28 giorni</strong> dal lancio il vecchio modello è davvero sotto: -6,5% per il 15 e -6,7% per il 16.</p>
-<p>Il 14 è un caso a sé: il -3,6% è già presente al giorno 0 e non cambia più, quindi il calo è avvenuto <em>prima</em> del lancio del 15 e non ne dipende. Conclusione operativa: se si punta al modello uscito l'anno prima, <strong>meglio ottobre che settembre</strong>.</p></section>
-<section class="capitolo parte-b" id="c7" data-titolo="7. Situazione attuale (5 ottobre 2026)" data-parte="b"><h2 data-n="Capitolo 07">Situazione attuale (5 ottobre 2026)</h2><p>Applicando quanto visto, ecco come leggere i prezzi di oggi.</p>
-<p><strong>iPhone 17: aspettare.</strong> Costa 1049 €, il <strong>7,2% <em>sopra</em> il prezzo di lancio</strong> (979 €) e 210 € sopra il minimo storico di 839 € (17/07/2026). Siamo a circa un anno dal lancio, il momento in cui il risparmio atteso è già maturato per gli altri modelli, ma il 17 ha avuto saldi più timidi e un rimbalzo a settembre. Lo storico suggerisce di attendere un calo: le finestre più probabili sono novembre (Black Friday) e le settimane 48-49.</p>
-<p><strong>iPhone 16: buon momento.</strong> Costa 699 €, a soli 20 € dal suo minimo storico (679 €). Con più di un anno di vita ha già ceduto quasi tutto lo sconto disponibile: per chi vuole un modello recente a un prezzo vicino al fondo è una scelta ragionevole, e attendere ancora offre poco da guadagnare.</p>
-<p><strong>iPhone 15: già sotto il minimo del primo anno.</strong> L'ultimo dato è 599 € (10/09/2026), 150 € sotto il minimo del primo anno (749 €): è una fase di fine ciclo, con sconti più profondi di quelli del primo anno. Se il 15 basta, è il più conveniente dei tre; il dato però non è recente, quindi conviene verificare il prezzo corrente.</p></section>
+<details class="appr"><summary><span><b>Il caso dell'iPhone 14</b><small>Il calo era già avvenuto prima del lancio del 15</small></span></summary><div class="appr-corpo">
+<p>Il 14 è un caso a sé: il -3,6% è già presente al giorno 0 e non cambia più, quindi il calo è avvenuto <em>prima</em> del lancio del 15 e non ne dipende. Conclusione operativa: se si punta al modello uscito l'anno prima, <strong>meglio ottobre che settembre</strong>.</p>
+</div></details>
+</section>
+<section class="capitolo parte-b" id="c7" data-titolo="7. Un esempio: ottobre 2026" data-parte="b"><h2 data-n="Capitolo 07">Un esempio: i prezzi di ottobre 2026</h2><p>Come si legge un prezzo con queste regole. I valori sono quelli del <strong>5 ottobre 2026</strong>, l'ultima rilevazione: oggi possono essere diversi.</p>
+<p><strong>iPhone 17: aspettare.</strong> Costava 1049 €, il <strong>7,2% <em>sopra</em> il prezzo di lancio</strong> (979 €) e 210 € sopra il minimo storico di 839 € (17/07/2026). Era a circa un anno dal lancio, quando per gli altri modelli il risparmio era già maturato, ma il 17 ha avuto saldi più timidi e un rimbalzo a settembre. Lo storico suggeriva di attendere un calo, con le finestre più probabili a novembre (Black Friday) e le settimane 48-49.</p>
+<p><strong>iPhone 16: buon momento.</strong> Costava 699 €, a soli 20 € dal suo minimo storico (679 €). Con più di un anno di vita aveva già ceduto quasi tutto lo sconto disponibile, e attendere ancora offriva poco da guadagnare.</p>
+<p><strong>iPhone 15: già sotto il minimo del primo anno.</strong> L'ultimo dato è 599 € (10/09/2026), 150 € sotto il minimo del primo anno (749 €): è una fase di fine ciclo, con sconti più profondi di quelli del primo anno. Se il 15 basta, è il più conveniente dei tre.</p></section>
 
 
-<footer>Dati e codice: <code>data/</code>, <code>notebook/price_comparison.ipynb</code>. Pagina generata da <code>src/esporta.py</code>.<p><a class="firma" href="https://progetti.federicogamberini.it/"><svg viewBox="0 0 341.61 344.35" width="28" height="28" aria-hidden="true"><path fill="var(--c2)" d="M305.77,314.84c-1.08-1.67-1.77-2.62-2.34-3.65c-3.02-5.39-5.94-10.83-9.02-16.18c-17.29-30.05-43.07-48.09-77.1-54.5 c-17.79-3.35-35.74-5.17-53.8-6.14c-21.84-1.18-43.73-1.99-65.32-6c-9.5-1.76-18.94-3.73-27.98-7.29 c-8.04-3.16-15.26-7.61-21.27-13.87c-13.08-13.63-15.82-29.73-10.89-47.44c2.89-10.41,8.84-18.71,17.92-24.85 c10.62-7.18,21.95-12.65,34.39-15.81c2.06-0.52,4.09-1.18,6.13-1.81c0.3-0.09,0.56-0.34,1.29-0.81 c-9.36-6.59-18.86-12.66-27.69-21.06c10.9-3.7,21.14-6.76,31.45-9.97c0.99,1.14,1.81,2.04,2.59,2.97 c13.91,16.46,31.6,23.71,53.08,22.12c16.35-1.21,30.14-7.47,40.84-20.05c6.12-7.19,10.46-15.41,13.36-24.36 c1.45-4.47,2.43-9.1,3.59-13.66c0.36-1.4,0.63-2.83,1-4.55c18.56-6.79,37.16-13.59,56.5-20.67c-0.23,2.67-0.22,4.76-0.61,6.76 c-8.53,44.01-33.56,73.26-77.08,85.81c-16.26,4.69-32.94,6.71-49.81,7.55c-15.23,0.76-30.52,1.1-45.49,4.59 c-7.02,1.64-13.98,3.55-20.22,7.22c-3.33,1.96-6.64,4.34-9.17,7.23c-7.64,8.72-5.53,19.97,4.64,25.58 c6.25,3.45,13.13,5.38,20.15,6.33c10.45,1.41,20.95,2.44,31.45,3.35c14.2,1.23,28.42,2.13,42.62,3.29 c13.31,1.09,26.63,2.08,39.89,3.6c15.86,1.82,31.55,4.74,46.46,10.71c32.06,12.85,49.3,37.31,54.57,70.78 c2.14,13.57,1.06,27.09-2.51,40.38C307.06,311.7,306.51,312.88,305.77,314.84z"/></svg><span>Federico Gamberini</span></a></p></footer>
+<footer>Dati e codice: <code>data/</code>, <code>notebook/price_comparison.ipynb</code>. Grafici generati da <code>src/rigenera_grafici.py</code>.<p><a class="firma" href="https://progetti.federicogamberini.it/"><svg viewBox="0 0 341.61 344.35" width="28" height="28" aria-hidden="true"><path fill="var(--c2)" d="M305.77,314.84c-1.08-1.67-1.77-2.62-2.34-3.65c-3.02-5.39-5.94-10.83-9.02-16.18c-17.29-30.05-43.07-48.09-77.1-54.5 c-17.79-3.35-35.74-5.17-53.8-6.14c-21.84-1.18-43.73-1.99-65.32-6c-9.5-1.76-18.94-3.73-27.98-7.29 c-8.04-3.16-15.26-7.61-21.27-13.87c-13.08-13.63-15.82-29.73-10.89-47.44c2.89-10.41,8.84-18.71,17.92-24.85 c10.62-7.18,21.95-12.65,34.39-15.81c2.06-0.52,4.09-1.18,6.13-1.81c0.3-0.09,0.56-0.34,1.29-0.81 c-9.36-6.59-18.86-12.66-27.69-21.06c10.9-3.7,21.14-6.76,31.45-9.97c0.99,1.14,1.81,2.04,2.59,2.97 c13.91,16.46,31.6,23.71,53.08,22.12c16.35-1.21,30.14-7.47,40.84-20.05c6.12-7.19,10.46-15.41,13.36-24.36 c1.45-4.47,2.43-9.1,3.59-13.66c0.36-1.4,0.63-2.83,1-4.55c18.56-6.79,37.16-13.59,56.5-20.67c-0.23,2.67-0.22,4.76-0.61,6.76 c-8.53,44.01-33.56,73.26-77.08,85.81c-16.26,4.69-32.94,6.71-49.81,7.55c-15.23,0.76-30.52,1.1-45.49,4.59 c-7.02,1.64-13.98,3.55-20.22,7.22c-3.33,1.96-6.64,4.34-9.17,7.23c-7.64,8.72-5.53,19.97,4.64,25.58 c6.25,3.45,13.13,5.38,20.15,6.33c10.45,1.41,20.95,2.44,31.45,3.35c14.2,1.23,28.42,2.13,42.62,3.29 c13.31,1.09,26.63,2.08,39.89,3.6c15.86,1.82,31.55,4.74,46.46,10.71c32.06,12.85,49.3,37.31,54.57,70.78 c2.14,13.57,1.06,27.09-2.51,40.38C307.06,311.7,306.51,312.88,305.77,314.84z"/></svg><span>Federico Gamberini</span></a></p></footer>
 </main>
 </div>
 <script>
@@ -515,9 +560,14 @@ const CHIARO={"#d9ccaf":"#44413a","#efe3c8":"#2b2925","#efe9dc":"#1c1b19","#9a94
   "#FF4C4C":"#e03131","#4CD97B":"#2f9e44","#e8593c":"#d9481f","#8fc3e0":"#1d6fa5","#FFD580":"#d08c00","#F0E68C":"#a89a1c","#F08080":"#d9534f",
   "#DA70D6":"#b03aa8","#CCCCCC":"#777777","#B0A0FF":"#6a55e0","#90EE90":"#2f9e44","#87CEEB":"#1c7fb0"};
 const tinta=x=>document.documentElement.dataset.theme==="dark"?x:(function t(v){return typeof v==="string"?(CHIARO[v]||v):Array.isArray(v)?v.map(t):v&&typeof v==="object"?Object.fromEntries(Object.entries(v).map(([k,w])=>[k,t(w)])):v;})(x);
+// i grafici dentro un approfondimento chiuso non hanno larghezza: si ridisegnano all'apertura
+document.querySelectorAll("details.appr").forEach(d => d.addEventListener("toggle", () => { if (d.open) d.querySelectorAll(".js-plotly-plot").forEach(g => Plotly.Plots.resize(g)); }));
 const FIGURE = new Map();
 function disegna(el) {
   const f = tinta(FIGURE.get(el)), prima = el.data || [];
+  const tit = f.layout.title, testo = tit?.text ?? tit;  // telefono: il titolo va a capo invece di uscire dal grafico
+  if (el.clientWidth < 520 && typeof testo === "string" && !testo.includes("<br>")) f.layout = {...f.layout, title: {...(tit.text ? tit : {}), text: testo.replace(/(.{1,34})(\s+|$)/g, "$1<br>").replace(/<br>$/, ""), font: {...(tit.font || {}), size: 13}}};
+  if (el.clientWidth < 520 && f.layout.annotations) f.layout = {...f.layout, annotations: f.layout.annotations.map(a => a.xref === "paper" && a.text?.length > 34 && !a.text.includes("<br>") ? {...a, text: a.text.replace(/(.{1,44})(\s+|$)/g, "$1<br>").replace(/<br>$/, ""), font: {...(a.font || {}), size: 11}} : a)};
   return Plotly.react(el, f.data.map((t, i) => prima[i] && "visible" in prima[i] ? {...t, visible: prima[i].visible} : t), f.layout, CONFIG_PLOTLY);
 }
 document.getElementById("tema").addEventListener("click", () => FIGURE.forEach((_, el) => disegna(el)));
@@ -528,15 +578,6 @@ fetch("grafici.json").then(r => r.json()).then(g => document.querySelectorAll(".
 })).catch(() => document.querySelectorAll(".grafico").forEach(el => {
   el.textContent = "Grafici non caricati: grafici.json va letto da un server (es. python -m http.server dentro docs/), non da file://.";
 }));
-
-// INTRO: titolo su una riga da bordo a bordo; se il font scende sotto i 44px (telefono) torna a capo normale
-const h1 = document.querySelector(".intro h1");
-function adattaTitolo() {
-  h1.classList.add("adatta"); h1.style.fontSize = "100px";
-  const f = 100 * h1.clientWidth / h1.scrollWidth;
-  if (f < 44) { h1.classList.remove("adatta"); h1.style.fontSize = ""; } else h1.style.fontSize = Math.min(f * .98, 150) + "px";  // tutta la larghezza del testo sotto, max 150px
-}
-adattaTitolo(); addEventListener("resize", adattaTitolo); document.fonts?.ready.then(adattaTitolo);
 </script>
 
 </html>

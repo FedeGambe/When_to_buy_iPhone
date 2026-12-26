@@ -137,7 +137,7 @@ def stile_html(fig):
     """Layout unico per la pagina docs/index.html (skill crea-pagina-html): sfondo trasparente, testo chiaro, legenda sotto."""
     testo = '#d9ccaf'
     fig.update_layout(template='none', paper_bgcolor='rgba(0,0,0,0)', plot_bgcolor='rgba(0,0,0,0)',
-                      font=dict(family='ui-monospace, Consolas, monospace', size=11, color=testo),
+                      font=dict(family='Instrument Sans, system-ui, sans-serif', size=11, color=testo),
                       legend=dict(orientation='h', y=-.18), hovermode='x unified' if all(t.type == 'scatter' for t in fig.data) else 'closest',
                       hoverlabel=dict(bgcolor='#0a1018', bordercolor='#d9ccaf', font=dict(color='#efe3c8')),
                       modebar=dict(orientation='h', bgcolor='rgba(0,0,0,0)', color=testo, activecolor='#efe3c8'))
